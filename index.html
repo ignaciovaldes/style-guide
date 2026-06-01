@@ -1,0 +1,841 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Guía de estilo · Narrativas visuales con IA de Google</title>
+<style>
+  :root{
+    --bg:#ffffff;
+    --bg-alt:#f4f4f2;
+    --bg-dark:#0a0a0a;
+    --text:#1a1a1a;
+    --muted:#737373;
+    --faint:#b0b0b0;
+    --light:#f5f5f3;
+    --yellow:#f2c94c;
+    --yellow-dark:#c8a033;
+    --divider:#d9d9d9;
+    --code-bg:#0a0a0a;
+    --code-fg:#e8e8e6;
+    --maxw:1200px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue","Segoe UI",Inter,Roboto,sans-serif;
+    line-height:1.55;font-weight:400}
+  a{color:var(--yellow-dark);text-decoration:none;border-bottom:1px solid transparent}
+  a:hover{border-bottom-color:var(--yellow-dark)}
+  code,pre,.mono{font-family:"JetBrains Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+
+  header.top{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--text)}
+  header.top::before{content:"";display:block;height:6px;background:var(--yellow)}
+  header.top .wrap{max-width:var(--maxw);margin:0 auto;padding:16px 24px;display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+  .brand{font-weight:800;letter-spacing:-.2px;color:var(--text);font-size:15px}
+  .brand .label{display:inline-block;font-size:9px;font-weight:800;letter-spacing:3px;color:var(--yellow-dark);margin-right:8px;text-transform:uppercase}
+  nav.tabs{display:flex;gap:0;flex-wrap:wrap;margin-left:auto;border-left:1px solid var(--divider)}
+  nav.tabs button{background:transparent;color:var(--muted);border:0;border-right:1px solid var(--divider);padding:10px 18px;font-size:11px;cursor:pointer;font-weight:700;letter-spacing:1.5px;text-transform:uppercase}
+  nav.tabs button:hover{color:var(--text);background:var(--bg-alt)}
+  nav.tabs button.active{background:var(--text);color:var(--yellow)}
+
+  main{max-width:var(--maxw);margin:0 auto;padding:48px 24px 100px}
+
+  .hero{padding:0 0 32px;border-bottom:1px solid var(--text);margin-bottom:40px}
+  .hero .eyebrow{color:var(--yellow-dark);font-weight:800;font-size:10px;letter-spacing:3px;text-transform:uppercase;margin-bottom:14px}
+  .hero h1{font-size:56px;line-height:1.0;margin:0 0 20px;color:var(--text);font-weight:800;letter-spacing:-1.5px}
+  .hero h1 .accent{color:var(--yellow-dark)}
+  .hero p{color:var(--muted);max-width:760px;margin:0;font-size:17px;line-height:1.55}
+  .hero .rule{width:60px;height:3px;background:var(--yellow);margin:24px 0}
+  .hero .meta{margin-top:24px;display:flex;gap:8px;flex-wrap:wrap}
+  .badge{display:inline-block;padding:6px 12px;background:var(--bg-alt);border:1px solid var(--divider);font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--text)}
+  .badge.yellow{background:var(--yellow);border-color:var(--yellow);color:var(--bg-dark)}
+
+  section.panel{margin-top:48px}
+  h2.section-title{font-size:11px;font-weight:800;color:var(--yellow-dark);letter-spacing:3px;text-transform:uppercase;margin:0 0 14px}
+  h2.section-title .num{font-family:monospace;margin-right:12px;color:var(--yellow-dark)}
+  h2.section-title::after{content:"";display:block;width:40px;height:2px;background:var(--text);margin-top:14px}
+  h3.sub{font-size:24px;font-weight:800;margin:0 0 8px;letter-spacing:-.5px;color:var(--text)}
+  .section-sub{color:var(--muted);margin:0 0 24px;font-size:14px;line-height:1.55}
+
+  .vocab-grid{display:grid;gap:0;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));border-top:1px solid var(--divider);border-left:1px solid var(--divider)}
+  .chip{padding:14px 16px;background:var(--bg);border-right:1px solid var(--divider);border-bottom:1px solid var(--divider);cursor:pointer;display:flex;flex-direction:column;gap:4px;transition:.15s}
+  .chip:hover{background:var(--bg-alt)}
+  .chip .term{font-family:monospace;color:var(--text);font-size:13px;font-weight:700}
+  .chip .desc{color:var(--muted);font-size:12px;line-height:1.4}
+
+  .prompt-card{background:var(--bg);border:1px solid var(--text);overflow:hidden;margin:0 0 24px}
+  .prompt-card header{padding:14px 18px;border-bottom:1px solid var(--text);display:flex;align-items:flex-start;gap:14px;flex-wrap:wrap;background:var(--bg)}
+  .prompt-card .ptitle{font-weight:800;color:var(--text);font-size:14px;flex:1;min-width:200px;letter-spacing:-.2px}
+  .prompt-card .ptags{display:flex;gap:6px;flex-wrap:wrap}
+  .ptag{font-size:9px;font-weight:800;padding:4px 9px;text-transform:uppercase;letter-spacing:1.5px;border:1px solid var(--text);background:transparent;color:var(--text)}
+  .ptag.tool{background:var(--text);color:var(--yellow)}
+  .ptag.kind{background:var(--yellow);border-color:var(--yellow);color:var(--bg-dark)}
+  .ptag.ratio{color:var(--muted);border-color:var(--divider)}
+  .prompt-body{background:var(--code-bg);padding:20px;font-family:monospace;color:var(--code-fg);font-size:13px;line-height:1.7;white-space:pre-wrap;position:relative}
+  .prompt-body::before{content:"PROMPT";position:absolute;top:14px;right:18px;font-family:-apple-system,sans-serif;font-size:9px;font-weight:800;letter-spacing:2px;color:var(--yellow)}
+  .prompt-actions{padding:14px 18px;display:flex;gap:10px;align-items:center;border-top:1px solid var(--text);flex-wrap:wrap;background:var(--bg-alt)}
+  .btn{background:var(--text);color:var(--yellow);border:0;font-weight:800;padding:10px 18px;cursor:pointer;font-size:10px;letter-spacing:2px;text-transform:uppercase}
+  .btn:hover{background:var(--yellow);color:var(--bg-dark)}
+  .btn.ghost{background:transparent;color:var(--text);border:1px solid var(--text)}
+  .btn.ghost:hover{background:var(--text);color:var(--yellow)}
+  .negative{padding:14px 18px;font-size:12px;color:var(--muted);font-family:monospace;border-top:1px solid var(--divider);background:var(--bg-alt)}
+  .negative b{color:var(--yellow-dark);font-family:-apple-system,sans-serif;letter-spacing:2px;text-transform:uppercase;font-size:9px;margin-right:8px;font-weight:800}
+
+  .view{display:none}
+  .view.active{display:block}
+
+  table.specs{width:100%;border-collapse:collapse;margin-top:8px;font-size:13px;border-top:1px solid var(--text)}
+  table.specs th,table.specs td{padding:14px 16px;text-align:left;border-bottom:1px solid var(--divider);vertical-align:top}
+  table.specs th{color:var(--yellow-dark);font-weight:800;font-size:9px;letter-spacing:2px;text-transform:uppercase;border-bottom:1px solid var(--text)}
+  table.specs td:first-child{font-family:monospace;color:var(--text);font-weight:700;width:30%;font-size:12px}
+  table.specs td{color:var(--muted)}
+
+  .layers{margin-top:8px;border-top:1px solid var(--text)}
+  .layer{display:grid;grid-template-columns:60px 200px 1fr;gap:16px;padding:18px 0;border-bottom:1px solid var(--divider);align-items:start}
+  .layer .ln{font-family:monospace;font-weight:800;color:var(--yellow-dark);font-size:18px}
+  .layer .ltitle{font-weight:800;color:var(--text);font-size:12px;letter-spacing:2px;text-transform:uppercase}
+  .layer .ldesc{color:var(--muted);font-size:14px;line-height:1.5}
+  .layer .lex{font-family:monospace;font-style:italic;color:var(--text);font-size:12px;margin-top:8px}
+
+  .tech-grid{display:grid;grid-template-columns:1fr 1fr;gap:0;border-top:1px solid var(--text);border-left:1px solid var(--divider)}
+  .tech{padding:24px;border-right:1px solid var(--divider);border-bottom:1px solid var(--divider)}
+  .tech .n{font-family:monospace;font-weight:800;color:var(--yellow-dark);font-size:22px;margin-bottom:8px}
+  .tech .t{font-weight:800;font-size:13px;letter-spacing:2px;text-transform:uppercase;margin-bottom:8px}
+  .tech .d{color:var(--muted);font-size:13px;line-height:1.55}
+
+  #toast{position:fixed;left:50%;bottom:32px;transform:translateX(-50%) translateY(80px);background:var(--text);color:var(--yellow);padding:14px 24px;font-weight:800;font-size:11px;letter-spacing:2px;text-transform:uppercase;opacity:0;transition:.25s;pointer-events:none;z-index:100}
+  #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+  footer{border-top:1px solid var(--text);color:var(--muted);padding:32px 24px;text-align:center;font-size:11px;margin-top:80px;letter-spacing:1.5px;text-transform:uppercase;font-weight:600}
+  footer code{font-size:11px;color:var(--text);background:var(--bg-alt);padding:2px 6px}
+
+  @media (max-width:680px){
+    .hero h1{font-size:36px}
+    nav.tabs button{padding:8px 12px;font-size:10px}
+    .layer{grid-template-columns:50px 1fr}
+    .tech-grid{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="brand"><span class="label">Módulo 02</span>Guía de estilo · Narrativas visuales</div>
+    <nav class="tabs" id="tabs">
+      <button data-view="home" class="active">Inicio</button>
+      <button data-view="lang">Lenguaje</button>
+      <button data-view="image">Imagen</button>
+      <button data-view="video">Video</button>
+      <button data-view="audio">Audio</button>
+      <button data-view="notebook">NotebookLM</button>
+      <button data-view="workflow">Workflow</button>
+      <button data-view="ethics">Límites</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<section class="view active" data-view="home">
+  <div class="hero">
+    <div class="eyebrow">AI News Business · Google · Módulo 02</div>
+    <h1>Narrativas visuales<br/><span class="accent">y generación multimodal.</span></h1>
+    <div class="rule"></div>
+    <p>Catálogo de prompts en español para <b>imagen, video y audio</b> generados con
+      <b>Imagen 4, Veo 3.1, Lyria 3, NotebookLM, Google Vids</b> y <b>Gemini</b> como copiloto.</p>
+    <div class="meta">
+      <span class="badge yellow">Tecnologías Google</span>
+      <span class="badge">Vocabulario verificado</span>
+      <span class="badge">Prompts referentes</span>
+    </div>
+  </div>
+
+  <section class="panel">
+    <h2 class="section-title"><span class="num">01</span>Stack tecnológico</h2>
+    <p class="section-sub">Seis herramientas de Google cubren los tres ejes temáticos y la integración final.</p>
+    <table class="specs">
+      <thead><tr><th>Herramienta</th><th>Rol</th><th>Entorno</th></tr></thead>
+      <tbody>
+        <tr><td>Gemini</td><td>Copiloto de prompts, análisis de referencias visuales, Gemas</td><td>Aplicación Gemini, Google AI Studio</td></tr>
+        <tr><td>Imagen 4</td><td>Generación de imagen estática</td><td>Aplicación Gemini, AI Studio</td></tr>
+        <tr><td>Veo 3.1</td><td>Generación de video con audio nativo (ambiente, música, voz)</td><td>Aplicación Gemini, Flow, Google Vids</td></tr>
+        <tr><td>Lyria 3</td><td>Composición musical original (instrumental o vocal)</td><td>Aplicación Gemini, Google Vids</td></tr>
+        <tr><td>NotebookLM</td><td>Audio Overviews, Video Overviews, Mind Maps, Briefing Docs</td><td>notebooklm.google</td></tr>
+        <tr><td>Google Vids</td><td>Integración final: video, voz, música y edición tradicional</td><td>Google Workspace</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="panel">
+    <h2 class="section-title"><span class="num">02</span>Cómo utilizar este documento</h2>
+    <p class="section-sub">Dos pasos. Sin login requerido.</p>
+    <div class="vocab-grid">
+      <div class="chip"><div class="term">01 · Navegar</div><div class="desc">Use las pestañas superiores: lenguaje, imagen, video, audio, NotebookLM, workflow, límites.</div></div>
+      <div class="chip"><div class="term">02 · Copiar</div><div class="desc">Cada prompt incluye botón de copia. Péguelo en Gemini, AI Studio o Google Vids.</div></div>
+    </div>
+  </section>
+</section>
+
+<section class="view" data-view="lang">
+  <div class="hero">
+    <div class="eyebrow">Lenguaje del prompt</div>
+    <h1>Estructura en seis capas<br/><span class="accent">y técnicas avanzadas.</span></h1>
+    <div class="rule"></div>
+    <p>Las primeras capas pesan más en la generación. Cada capa añade especificidad sobre la anterior.
+      Las técnicas avanzadas diferencian un prompt amateur de uno profesional.</p>
+  </div>
+
+  <section class="panel">
+    <h2 class="section-title"><span class="num">01</span>Estructura en seis capas</h2>
+    <div class="layers" id="layers"></div>
+  </section>
+
+  <section class="panel">
+    <h2 class="section-title"><span class="num">02</span>Técnicas avanzadas de redacción</h2>
+    <div class="tech-grid" id="techniques"></div>
+  </section>
+
+  <section class="panel">
+    <h2 class="section-title"><span class="num">03</span>Diccionario visual</h2>
+    <p class="section-sub">Vocabulario en inglés porque es lo que los modelos de Google reconocen con mayor estabilidad.
+      Click en cualquier término para copiarlo.</p>
+
+    <h3 class="sub" style="margin-top:32px">Encuadre / shot</h3>
+    <div class="vocab-grid" id="vocab-shots"></div>
+
+    <h3 class="sub" style="margin-top:32px">Lente y profundidad de campo</h3>
+    <div class="vocab-grid" id="vocab-lens"></div>
+
+    <h3 class="sub" style="margin-top:32px">Iluminación</h3>
+    <div class="vocab-grid" id="vocab-light"></div>
+
+    <h3 class="sub" style="margin-top:32px">Mood y paleta</h3>
+    <div class="vocab-grid" id="vocab-mood"></div>
+
+    <h3 class="sub" style="margin-top:32px">Estilos artísticos</h3>
+    <div class="vocab-grid" id="vocab-styles"></div>
+
+    <h3 class="sub" style="margin-top:32px">Cámara para video</h3>
+    <div class="vocab-grid" id="vocab-camera"></div>
+
+    <h3 class="sub" style="margin-top:32px">Audio: géneros, instrumentos, mood</h3>
+    <div class="vocab-grid" id="vocab-audio"></div>
+  </section>
+</section>
+
+<section class="view" data-view="image">
+  <div class="hero">
+    <div class="eyebrow">Imagen 4 · App Gemini</div>
+    <h1>Catálogo de prompts<br/><span class="accent">para imagen.</span></h1>
+    <div class="rule"></div>
+    <p>Cuatro funciones editoriales: infografía, ilustración editorial, fotografía documental conceptual y retrato conceptual.</p>
+  </div>
+
+  <section class="panel">
+    <h2 class="section-title"><span class="num">01</span>Especificaciones de Imagen 4</h2>
+    <table class="specs">
+      <tbody>
+        <tr><td>Acceso</td><td>Aplicación Gemini y Google AI Studio.</td></tr>
+        <tr><td>Aspect ratios</td><td>1:1, 3:4, 4:3, 9:16, 16:9.</td></tr>
+        <tr><td>Resolución</td><td>Hasta 2K nativo. Upscale hasta 17 megapíxeles.</td></tr>
+        <tr><td>Prompt máximo</td><td>~480 tokens (~1,900 caracteres).</td></tr>
+        <tr><td>Texto en imagen</td><td>Soportado. No confiable en texto largo.</td></tr>
+        <tr><td>Negative prompt</td><td>Parámetro dedicado.</td></tr>
+        <tr><td>Consistencia</td><td>Subject customization con imagen de referencia.</td></tr>
+        <tr><td>Watermark</td><td>SynthID invisible en todas las salidas.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="panel">
+    <h2 class="section-title"><span class="num">02</span>Prompts</h2>
+    <div id="image-prompts"></div>
+  </section>
+</section>
+
+<section class="view" data-view="video">
+  <div class="hero">
+    <div class="eyebrow">Veo 3.1 · Flow / App Gemini / Google Vids</div>
+    <h1>Catálogo de prompts<br/><span class="accent">para video.</span></h1>
+    <div class="rule"></div>
+    <p>Reels verticales 9:16 y b-roll horizontal 16:9. Audio nativo: ambiente, música y voz con control
+      por descripción (género, edad, acento, tono). Para mayor duración, encadenar con Extend.</p>
+  </div>
+
+  <section class="panel">
+    <h2 class="section-title"><span class="num">01</span>Especificaciones de Veo 3.1</h2>
+    <table class="specs">
+      <tbody>
+        <tr><td>Acceso</td><td>Aplicación Gemini, Flow, Google Vids.</td></tr>
+        <tr><td>Aspect ratios</td><td>16:9 horizontal y 9:16 vertical nativo (Veo 3.1).</td></tr>
+        <tr><td>Duración por clip</td><td>4, 6 u 8 segundos.</td></tr>
+        <tr><td>Encadenamiento</td><td>Hasta 148 segundos con la función Extend.</td></tr>
+        <tr><td>Audio nativo</td><td>Ambiente, música y diálogo con sincronización labial.</td></tr>
+        <tr><td>Control de voz</td><td>Género, edad, acento (mexicano neutro, argentino, castellano), tono.</td></tr>
+        <tr><td>Image-to-video</td><td>Soportado: imagen inicial + descripción de movimiento.</td></tr>
+        <tr><td>Ingredients</td><td>Hasta 3 referencias visuales para consistencia.</td></tr>
+        <tr><td>Prompt máximo</td><td>~1,024 tokens.</td></tr>
+        <tr><td>Watermark</td><td>SynthID invisible.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="panel">
+    <h2 class="section-title"><span class="num">02</span>Prompts</h2>
+    <div id="video-prompts"></div>
+  </section>
+</section>
+
+<section class="view" data-view="audio">
+  <div class="hero">
+    <div class="eyebrow">Lyria 3 · App Gemini / Google Vids</div>
+    <h1>Catálogo de prompts<br/><span class="accent">para audio.</span></h1>
+    <div class="rule"></div>
+    <p>Lyria 3 genera música original instrumental o vocal. La voz en off para video se genera con Veo 3.1.
+      Lyria 3 no imita artistas reales ni utiliza samples.</p>
+  </div>
+
+  <section class="panel">
+    <h2 class="section-title"><span class="num">01</span>Especificaciones de Lyria 3</h2>
+    <table class="specs">
+      <tbody>
+        <tr><td>Acceso</td><td>Aplicación Gemini (GA-beta) y Google Vids.</td></tr>
+        <tr><td>Tipo de salida</td><td>Instrumental o vocal con letra.</td></tr>
+        <tr><td>Idiomas</td><td>8 idiomas, incluido español.</td></tr>
+        <tr><td>Duración</td><td>30 segundos en plan gratuito. Hasta 3 minutos en Lyria 3 Pro.</td></tr>
+        <tr><td>Control de voz cantada</td><td>Género, registro (soprano, barítono…), cualidades (gravelly, breathy…).</td></tr>
+        <tr><td>Vocabulario</td><td>género, mood, instrumentos, tempo, textura, contexto.</td></tr>
+        <tr><td>Restricciones</td><td>No imita artistas reales. No usa samples. Reescribe o rechaza letras protegidas.</td></tr>
+        <tr><td>Watermark</td><td>SynthID en cada salida.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="panel">
+    <h2 class="section-title"><span class="num">02</span>Prompts</h2>
+    <div id="audio-prompts"></div>
+  </section>
+</section>
+
+<section class="view" data-view="notebook">
+  <div class="hero">
+    <div class="eyebrow">NotebookLM · notebooklm.google</div>
+    <h1>Del archivo de fuentes<br/><span class="accent">al producto editorial.</span></h1>
+    <div class="rule"></div>
+    <p>Trabaja con sus propias fuentes (PDFs, notas, audio, video, sitios web) y produce
+      piezas listas para edición: pódcast, mapas mentales, briefings y guías.</p>
+  </div>
+
+  <section class="panel">
+    <h2 class="section-title"><span class="num">01</span>Capacidades</h2>
+    <div class="tech-grid" id="notebook-caps"></div>
+  </section>
+
+  <section class="panel">
+    <h2 class="section-title"><span class="num">02</span>Aplicaciones editoriales</h2>
+    <table class="specs">
+      <thead><tr><th>Etapa</th><th>Aplicación</th><th>Flujo</th></tr></thead>
+      <tbody>
+        <tr><td>Pre-producción</td><td>Briefing antes de cubrir un tema</td><td>Cargue comunicados, informes y notas previas. Pida un Briefing Doc estructurado. Genere un Mind Map para identificar ángulos. Use el Chat para preparar preguntas.</td></tr>
+        <tr><td>Producción</td><td>Síntesis de un informe extenso</td><td>Cargue un informe gubernamental o académico extenso. Genere un Audio Overview en español. Use el Briefing Doc para redactar el primer borrador.</td></tr>
+        <tr><td>Distribución</td><td>Multiplicación de formatos</td><td>A partir de un artículo publicado, genere un Audio Overview, un Video Overview para redes sociales y un Mind Map para acompañar la versión web.</td></tr>
+      </tbody>
+    </table>
+  </section>
+</section>
+
+<section class="view" data-view="workflow">
+  <div class="hero">
+    <div class="eyebrow">Workflow profesional</div>
+    <h1>Gemini, Gemas, log<br/><span class="accent">y Google Vids.</span></h1>
+    <div class="rule"></div>
+    <p>Tres prácticas profesionalizan el flujo. Google Vids cierra el ciclo integrando
+      Veo, Lyria y los clips propios en una sola línea de tiempo.</p>
+  </div>
+
+  <section class="panel">
+    <h2 class="section-title"><span class="num">01</span>Prácticas profesionales</h2>
+    <div id="workflow-prompts"></div>
+  </section>
+
+  <section class="panel">
+    <h2 class="section-title"><span class="num">02</span>Google Vids: la herramienta de integración</h2>
+    <table class="specs">
+      <tbody>
+        <tr><td>Qué es</td><td>Editor de video de Google Workspace, GA. Línea de tiempo, transiciones, capas, ajustes.</td></tr>
+        <tr><td>Generación in-app</td><td>Veo 3.1 y Lyria 3 directamente desde Vids (según tier).</td></tr>
+        <tr><td>Importación</td><td>Clips, audio externo, referencias visuales.</td></tr>
+        <tr><td>Duración</td><td>Exportación hasta 30 minutos.</td></tr>
+        <tr><td>Flujo recomendado</td><td>Generar componentes → Importar a Vids → Encadenar con Extend o cortes → Mezclar audio (música a –20 dB bajo voz) → Etiquetar y exportar.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="panel">
+    <h2 class="section-title"><span class="num">03</span>Plantilla de registro de prompts</h2>
+    <p class="section-sub">Aplicable a hoja de cálculo, Notion o archivo .md del repositorio.</p>
+    <div class="prompt-card">
+      <div class="prompt-body">| Fecha      | Modelo   | Tarea          | Prompt (resumen)              | Output | Notas                       |
+|------------|----------|----------------|-------------------------------|--------|-----------------------------|
+| 2026-05-30 | Imagen 4 | Cover columna  | Watercolor newsroom…          | v3 OK  | Subir negative; quitar manos |
+| 2026-05-30 | Veo 3.1  | Reel 9:16      | Presentadora estudio neutro   | v1 OK  | Voz mexicana neutro         |
+| 2026-05-31 | Lyria 3  | Pista pódcast  | Slow cinematic ambient…       | v2 OK  | Bajar 4 dB en mezcla        |</div>
+      <div class="prompt-actions">
+        <button class="btn copy" data-copy-target="log-tpl">Copiar plantilla</button>
+        <textarea id="log-tpl" style="display:none">| Fecha      | Modelo   | Tarea          | Prompt (resumen)              | Output | Notas                       |
+|------------|----------|----------------|-------------------------------|--------|-----------------------------|
+| 2026-05-30 | Imagen 4 | Cover columna  | Watercolor newsroom…          | v3 OK  | Subir negative; quitar manos |
+| 2026-05-30 | Veo 3.1  | Reel 9:16      | Presentadora estudio neutro   | v1 OK  | Voz mexicana neutro         |
+| 2026-05-31 | Lyria 3  | Pista pódcast  | Slow cinematic ambient…       | v2 OK  | Bajar 4 dB en mezcla        |</textarea>
+      </div>
+    </div>
+  </section>
+</section>
+
+<section class="view" data-view="ethics">
+  <div class="hero">
+    <div class="eyebrow">Guardarrailes, límites y SynthID</div>
+    <h1>Marco operativo<br/><span class="accent">y transparencia.</span></h1>
+    <div class="rule"></div>
+    <p>Capacidades no soportadas y políticas de Google. Etiquetado editorial complementario a SynthID.</p>
+  </div>
+
+  <section class="panel">
+    <h2 class="section-title"><span class="num">01</span>Guardarrailes de Google</h2>
+    <table class="specs">
+      <thead><tr><th>Categoría</th><th>Comportamiento</th></tr></thead>
+      <tbody>
+        <tr><td>Figuras públicas</td><td>Veo e Imagen rechazan representaciones fotorrealistas de personas reales identificables.</td></tr>
+        <tr><td>Personas reales</td><td>Image-to-video con personas reales está restringido en UE y Reino Unido.</td></tr>
+        <tr><td>Contenido prohibido</td><td>Filtros activos: violencia, contenido sexual, discurso tóxico, contenido peligroso.</td></tr>
+        <tr><td>Voces de terceros</td><td>Lyria 3 rechaza imitar artistas reales. Veo no clona voces específicas.</td></tr>
+        <tr><td>SynthID</td><td>Toda salida de Imagen, Veo y Lyria lleva marca de agua invisible.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="panel">
+    <h2 class="section-title"><span class="num">02</span>Límites de contexto</h2>
+    <table class="specs">
+      <tbody>
+        <tr><td>Imagen 4</td><td>Prompt hasta ~480 tokens (~1,900 caracteres). Salida hasta 2K nativo.</td></tr>
+        <tr><td>Veo 3.1</td><td>Prompt hasta ~1,024 tokens. Clips de 4, 6 u 8 segundos. Hasta 3 imágenes de referencia.</td></tr>
+        <tr><td>Lyria 3</td><td>30 segundos en plan gratuito. Hasta 3 minutos en Lyria 3 Pro.</td></tr>
+        <tr><td>Implicación</td><td>Lo importante va al inicio del prompt. Los modelos pesan más los primeros tokens.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="panel">
+    <h2 class="section-title"><span class="num">03</span>Limitaciones técnicas</h2>
+    <table class="specs">
+      <thead><tr><th>Herramienta</th><th>Limitación</th><th>Alternativa</th></tr></thead>
+      <tbody>
+        <tr><td>Imagen 4</td><td>Texto extenso y legible dentro de la imagen.</td><td>Incorporar el texto en posproducción.</td></tr>
+        <tr><td>Imagen 4</td><td>Aspect ratios fuera de {1:1, 3:4, 4:3, 9:16, 16:9}.</td><td>Generar en el más cercano y recortar.</td></tr>
+        <tr><td>Veo 3.1</td><td>Video cuadrado 1:1 nativo.</td><td>Generar 16:9 y recortar.</td></tr>
+        <tr><td>Veo 3.1</td><td>Clip único superior a 8 segundos.</td><td>Encadenar con Extend (hasta 148 s).</td></tr>
+        <tr><td>Veo 3.1</td><td>Cargar voz externa para sincronización labial.</td><td>Generar la voz nativamente con la descripción del prompt.</td></tr>
+        <tr><td>Lyria 3</td><td>Imitación de artistas reales o uso de samples.</td><td>Describir género, mood e instrumentos sin nombres propios.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="panel">
+    <h2 class="section-title"><span class="num">04</span>SynthID y transparencia editorial</h2>
+    <p style="color:var(--muted);font-size:14px;line-height:1.6">
+      Toda salida de Imagen, Veo y Lyria incluye una marca de agua invisible (SynthID).
+      Es un componente de procedencia, no una garantía absoluta de detección.
+      El etiquetado editorial visible (<b style="color:var(--text)">"Generado con IA"</b>) sigue siendo necesario en pantalla y en la descripción de cada pieza.</p>
+  </section>
+
+  <section class="panel">
+    <h2 class="section-title"><span class="num">05</span>Recursos</h2>
+    <div class="vocab-grid">
+      <div class="chip"><div class="term">Documentación</div><div class="desc"><a href="https://ai.google.dev/" target="_blank">ai.google.dev</a></div></div>
+      <div class="chip"><div class="term">DeepMind</div><div class="desc"><a href="https://deepmind.google/models/" target="_blank">deepmind.google/models</a></div></div>
+      <div class="chip"><div class="term">Blog</div><div class="desc"><a href="https://blog.google/" target="_blank">blog.google</a></div></div>
+      <div class="chip"><div class="term">NotebookLM</div><div class="desc"><a href="https://notebooklm.google/" target="_blank">notebooklm.google</a></div></div>
+      <div class="chip"><div class="term">Google Vids</div><div class="desc"><a href="https://workspace.google.com/products/vids/" target="_blank">workspace.google.com/products/vids</a></div></div>
+      <div class="chip"><div class="term">Cloud Skills</div><div class="desc"><a href="https://www.cloudskillsboost.google/" target="_blank">Cloud Skills Boost</a></div></div>
+    </div>
+  </section>
+</section>
+
+</main>
+
+<div id="toast">Copiado</div>
+
+<footer>
+  Módulo 02 · Innovación editorial · AI News Business / Google · Ignacio Valdés Reyes
+</footer>
+
+<script>
+const LAYERS = [
+  ["01","NÚCLEO","Sujeto, acción y estado emocional.","Editor con bata, concentrado, sosteniendo una libreta abierta."],
+  ["02","CONTEXTO","Lugar, momento y atmósfera.","Estudio editorial al atardecer, ventanal urbano, leve humo de café."],
+  ["03","COMPOSICIÓN","Encuadre, perspectiva, profundidad y balance.","Plano medio, regla de tercios con el sujeto en el tercio derecho."],
+  ["04","TRATAMIENTO","Estilo visual, paleta, iluminación y mood.","Editorial photography, paleta cálida ámbar y pizarra, golden hour."],
+  ["05","TÉCNICOS","Lente, relación de aspecto, resolución, duración.","Lente 50 mm, profundidad de campo reducida, relación 16:9."],
+  ["06","EXCLUSIONES","Negative prompt y restricciones explícitas.","Sin texto en imagen, sin watermarks, sin distorsión en manos."],
+];
+
+const TECHNIQUES = [
+  ["01","ORDEN DE TOKENS","Lo importante va al inicio. Los modelos pesan más los primeros tokens. Sujeto y acción primero; estilo y técnicos al final."],
+  ["02","ANCLAJE DE ESTILO","Use referencias verificadas: \"in the style of editorial photography\" o \"in the style of New Yorker illustration\". Evite nombres de artistas vivos."],
+  ["03","REFUERZO DE DETALLE","Repita conceptos clave con mayor especificidad. \"Una mano, con cinco dedos visibles, en posición natural\" reduce errores anatómicos."],
+  ["04","MODIFICADORES DE INTENSIDAD","Adjetivos de magnitud: subtle, slight, moderate, strong, dramatic, extreme. Permiten dosificar el efecto."],
+  ["05","COMPOSICIÓN SECUENCIAL","Para Veo, describa el clip en orden temporal: estado inicial, transición, estado final. El modelo entiende verbos secuenciales."],
+  ["06","INVERSIÓN POR IMAGEN","Suba una imagen y pida a Gemini un prompt para Imagen o Veo. Útil para replicar una estética conocida con vocabulario verificado."],
+];
+
+const NB_CAPS = [
+  ["01","AUDIO OVERVIEW","Pieza tipo pódcast de conversación entre dos voces en español, basada en sus fuentes. Ideal para resúmenes ejecutivos."],
+  ["02","VIDEO OVERVIEW","Slides narradas con voz sintética. Útil para explicar un tema complejo en formato visual breve."],
+  ["03","MIND MAP","Mapa mental visual de las fuentes cargadas. Identifica conexiones temáticas y vacíos de información."],
+  ["04","BRIEFING DOC","Resumen estructurado en secciones. Sirve como base para un artículo o un brief para el equipo."],
+  ["05","STUDY GUIDE","Preguntas y respuestas a partir de las fuentes. Útil para preparar entrevistas o sesiones de cobertura."],
+  ["06","CHAT CON FUENTES","Pregunte directamente sobre el contenido y reciba respuestas con citación al fragmento original."],
+];
+
+const VOCAB = {
+  shots: [
+    ["Extreme close-up","Detalle mínimo: ojos, manos, textura."],
+    ["Close-up","Rostro completo, emoción individual."],
+    ["Medium shot","Cintura para arriba, diálogo o acción."],
+    ["Wide shot","Cuerpo entero en su entorno."],
+    ["Establishing shot","Plano general de localización."],
+    ["Aerial / drone shot","Vista cenital o picado alto."],
+    ["POV shot","Cámara en primera persona del sujeto."],
+    ["Over-the-shoulder shot","Plano desde detrás del hombro del sujeto."],
+  ],
+  lens: [
+    ["Macro lens","Detalle extremo, foco selectivo."],
+    ["35 mm lens","Documental, ligero distorsionado."],
+    ["50 mm lens","Editorial natural, parecido al ojo."],
+    ["85 mm portrait lens","Retrato, fondo desenfocado."],
+    ["Telephoto / 200 mm lens","Compresión de planos."],
+    ["Wide angle / 24 mm lens","Espacios, paisaje, arquitectura."],
+    ["Shallow depth of field","Sujeto nítido, fondo difuso."],
+    ["Bokeh background","Luces de fondo en círculos suaves."],
+  ],
+  light: [
+    ["Golden hour","Cálida, baja, doradez."],
+    ["Blue hour","Crepúsculo azul, fría, urbana."],
+    ["Studio lighting","Controlada, sin sombras duras."],
+    ["Soft natural light","Ventana difusa, íntima."],
+    ["Hard light, high contrast","Sombras marcadas, drama, noir."],
+    ["Backlight / rim light","Halo que separa al sujeto del fondo."],
+    ["Neon glow","Magentas y cyans, urbano nocturno."],
+    ["Overcast diffused light","Suave, plana, neutra."],
+  ],
+  mood: [
+    ["Editorial, sobrio","Periodismo serio, paleta neutra."],
+    ["Esperanzador, cálido","Atmósfera positiva, dorados y marrones."],
+    ["Tenso, urgente","Contrastes altos, rojos, sombras."],
+    ["Minimalista","Espacio negativo, paleta de dos colores."],
+    ["Documental","Realismo, granulado fino, sin retoque."],
+    ["Cinematic, anamorphic","Aspect cine, color graded."],
+    ["Pastel, suave","Tonos lavados, ilustración infantil."],
+    ["Melancólico","Frialdad, saturación baja, soledad."],
+  ],
+  styles: [
+    ["Photograph","Fotografía realista, default editorial."],
+    ["Editorial photography","Realismo cuidado para revista."],
+    ["Documentary photo","Realismo crudo, sin retoque."],
+    ["Watercolor painting","Acuarela, transparencias, manchas."],
+    ["Charcoal drawing","Boceto en carbón, blanco y negro."],
+    ["Pastel painting","Trazos suaves, tonalidad pastel."],
+    ["Isometric 3D illustration","Ilustración vectorial 3D editorial."],
+    ["Flat vector illustration","Ilustración plana sin sombras."],
+    ["Collage","Composición de recortes, mixed media."],
+    ["Infographic style","Diagrama limpio, tipografía clara."],
+  ],
+  camera: [
+    ["Dolly in / out","Cámara avanza o retrocede."],
+    ["Pan left / right","Gira horizontalmente sobre su eje."],
+    ["Tilt up / down","Gira verticalmente sobre su eje."],
+    ["Tracking shot","Sigue al sujeto en paralelo."],
+    ["Crane shot","Sube o baja desde una grúa."],
+    ["Aerial / drone shot","Vuelo cenital o picado alto."],
+    ["POV shot","Cámara en primera persona del sujeto."],
+    ["Static / locked-off","Cámara fija, sin movimiento."],
+    ["Handheld","Estética documental, urgencia."],
+    ["Slow zoom in","Acercamiento progresivo, tensión."],
+    ["Push-in lento","Avance suave hacia el sujeto."],
+  ],
+  audio: [
+    ["Género: cinematic ambient","Cama editorial, pódcast, documentales."],
+    ["Género: lo-fi hip hop","Reportajes urbanos, juventud."],
+    ["Género: cumbia","América Latina, identidad cultural."],
+    ["Mood: uplifting","Esperanza, futuro, optimismo."],
+    ["Mood: tense","Investigación, conflicto."],
+    ["Mood: melancholic","Memoria, pérdida, retrospectiva."],
+    ["Instrumento: piano","Solitario, íntimo."],
+    ["Instrumento: strings","Cinematográfico, emocional."],
+    ["Instrumento: marimba","Cálido, latino, ligero."],
+    ["Instrumento: synth pad","Atmósfera, ambient."],
+    ["Tempo: slow / mid / upbeat","Define ritmo general."],
+    ["Textura: minimal","Pocos elementos, espacio."],
+    ["Textura: polished","Mezcla profesional, sin texturas crudas."],
+  ],
+};
+
+const PROMPTS = {
+  image: [
+    {title:"Infografía editorial: \"Cómo funciona una elección primaria\"",tool:"Imagen 4 · App Gemini",kind:"Infografía",ratio:"16:9",asset:"infografia-primarias.png",type:"image",
+      prompt:`Infografía isométrica 3D que ilustra el funcionamiento de una elección primaria.
+Cuatro pasos numerados de izquierda a derecha: 1) inscripción, 2) votación, 3) recuento, 4) selección de candidatos.
+Plano cenital, distribución equilibrada sobre fondo claro con espacio negativo generoso.
+Paleta plana en azul marino, coral y beige cálido.
+Tipografía editorial limpia con textos provisionales, sombras sutiles.
+Estilo: isometric 3D illustration, infographic style. Relación de aspecto 16:9.`,
+      negative:"blurry text, distorted letters, low contrast, photographic realism, faces, hands, watermarks"},
+    {title:"Ilustración editorial: \"La fatiga de las redes sociales\"",tool:"Imagen 4 · App Gemini",kind:"Ilustración",ratio:"3:4",asset:"ilustracion-fatiga-redes.png",type:"image",
+      prompt:`Ilustración editorial para una columna de opinión titulada "La fatiga de las redes sociales".
+Una silueta humana solitaria encorvada dentro de la pantalla de un teléfono móvil gigante, con luz azul tenue de notificaciones flotando alrededor como insectos.
+Plano frontal, sujeto centrado en el tercio inferior, espacio negativo amplio en la esquina superior derecha para sobreponer el titular.
+Estilo de pintura en acuarela, paleta melancólica de azul marino, pizarra y coral apagado, luz natural suave, textura dibujada a mano.
+Relación de aspecto 3:4.`,
+      negative:"photorealism, harsh hdr, oversaturated, distorted text"},
+    {title:"Fotografía documental conceptual: \"Aula sin internet en zona rural\"",tool:"Imagen 4 · App Gemini",kind:"Fotografía conceptual",ratio:"4:3",asset:"escena-aula-rural.png",type:"image",
+      prompt:`Fotografía documental de un aula rural en América Latina sin acceso a internet.
+Seis niños de entre 8 y 11 años comparten dos libros de texto impresos en pupitres de madera.
+Luz natural suave desde la ventana izquierda, ligera neblina de polvo de tiza, pizarrón con operaciones matemáticas escritas a mano.
+Estilo de fotografía editorial, lente 35 mm, profundidad de campo reducida sobre el estudiante en primer plano.
+Realista, sin estilización. Relación de aspecto 4:3.`,
+      negative:"cartoonish, exaggerated, oversaturated, harsh hdr, fisheye distortion, watermarks"},
+    {title:"Retrato conceptual: \"La editora digital\"",tool:"Imagen 4 · App Gemini",kind:"Retrato",ratio:"3:4",asset:"retrato-editora.png",type:"image",
+      prompt:`Retrato editorial conceptual de una editora digital latinoamericana de unos 35 años, sentada en el escritorio de una redacción moderna.
+Sonrisa sutil, mirando hacia la cámara, sostiene una libreta y un teléfono móvil.
+Luz natural suave desde el lateral, paleta cálida de ámbar y pizarra, monitores de redacción desenfocados en el fondo.
+Fotografía editorial, lente 85 mm de retrato, profundidad de campo reducida. Relación de aspecto 3:4.
+Personaje conceptual, no una persona identificable.`,
+      negative:"deformed hands, extra fingers, asymmetric eyes, distorted face, blurry, harsh hdr, real public figure"},
+    {title:"Portada de pódcast: \"Datos de la semana\"",tool:"Imagen 4 · App Gemini",kind:"Portada",ratio:"1:1",asset:"cover-podcast.png",type:"image",
+      prompt:`Portada cuadrada para un pódcast editorial titulado "Datos de la semana".
+Composición tipográfica audaz centrada como marcador provisional, rodeada de formas geométricas abstractas que sugieren líneas de conexión y nodos de datos.
+Paleta limitada: amarillo editorial, negro y gris cálido.
+Estilo flat vector illustration, editorial, moderno.
+Relación de aspecto 1:1.`,
+      negative:"photographic realism, faces, hands, busy background, gradients, lens flare"},
+    {title:"Cabecera para newsletter editorial",tool:"Imagen 4 · App Gemini",kind:"Cabecera",ratio:"16:9",asset:"header-newsletter.png",type:"image",
+      prompt:`Cabecera horizontal editorial para un newsletter semanal.
+Visualización abstracta en la mitad izquierda (gráfico de barras y de líneas con formas geométricas simples en amarillo, negro y gris cálido sobre fondo claro), espacio negativo generoso en la mitad derecha para el titular sobrepuesto.
+Estilo flat vector illustration, infographic style, sombras suaves, textura mínima.
+Relación de aspecto 16:9.`,
+      negative:"3d, photorealism, faces, busy patterns, watermarks"},
+  ],
+  video: [
+    {title:"Reel vertical 9:16 con voz en off mexicana",tool:"Veo 3.1 · App Gemini",kind:"Reel",ratio:"9:16 · 8s",asset:"reel-vertical-9x16.mp4",type:"video",
+      prompt:`Video vertical 9:16, 8 segundos.
+Una presentadora joven en un set editorial neutro (fondo gris liso, iluminación de estudio suave, paleta amarillo y negro) introduce un episodio.
+Plano medio corto, lente 50 mm, profundidad de campo reducida. Push-in lento de cámara.
+La presentadora mira a cámara y dice:
+"Bienvenidos a Datos de la semana. Hoy en tres minutos te contamos las cifras que importan."
+Voz: mujer joven, acento mexicano neutro, tono cálido y profesional, dicción clara.
+Audio ambiente: leves clics de teclado al fondo, sin música.
+Estilo: editorial documentary photography.`,
+      negative:""},
+    {title:"B-roll editorial horizontal 16:9",tool:"Veo 3.1 · App Gemini",kind:"B-roll",ratio:"16:9 · 8s",asset:"broll-editorial-16x9.mp4",type:"video",
+      prompt:`Video horizontal 16:9, 8 segundos.
+Plano cerrado de las manos de un periodista escribiendo en un teclado mecánico, que ascienden inclinándose para revelar una redacción concurrida al atardecer a través de la ventana.
+Lente macro que transita a 35 mm angular durante el tilt.
+Luz suave de hora dorada, paleta cálida de ámbar y pizarra, ligero grano fotográfico.
+Audio ambiente: tecleo rítmico, conversación de fondo a bajo volumen, tráfico distante. Sin música, sin diálogo.
+Estilo: editorial documentary photography, gradación de color cálida.`,
+      negative:""},
+    {title:"Storyboard — clip 1 de 3 (apertura del set)",tool:"Veo 3.1 · App Gemini",kind:"Storyboard 1/3",ratio:"9:16 · 8s",asset:"storyboard-1-apertura.mp4",type:"video",
+      prompt:`Video vertical 9:16, 8 segundos.
+Set editorial vacío. Plano amplio. Las luces de estudio se encienden gradualmente revelando un escritorio con micrófono y monitor.
+Plano estático, ligera respiración de cámara.
+Paleta cálida amarillo y negro, ligero grano fotográfico.
+Audio ambiente: zumbido eléctrico suave, eco mínimo de estudio. Sin diálogo, sin música.
+Estilo editorial documental.`,
+      negative:""},
+    {title:"Storyboard — clip 2 de 3 (presentadora con voz)",tool:"Veo 3.1 · App Gemini",kind:"Storyboard 2/3",ratio:"9:16 · 8s",asset:"storyboard-2-presentadora.mp4",type:"video",
+      prompt:`Video vertical 9:16, 8 segundos.
+Continúa del clip anterior. Presentadora joven entra al cuadro, se sienta detrás del escritorio editorial y mira a cámara.
+Plano medio, lente 50 mm, luz cálida de estudio, profundidad de campo reducida.
+La presentadora dice:
+"Bienvenidos al programa. Hoy revisamos tres historias clave."
+Voz: mujer joven, acento mexicano neutro, tono cálido y profesional.
+Audio ambiente: leve zumbido de estudio. Sin música.
+Estilo editorial documental.`,
+      negative:""},
+    {title:"Storyboard — clip 3 de 3 (cierre con música)",tool:"Veo 3.1 · App Gemini",kind:"Storyboard 3/3",ratio:"9:16 · 8s",asset:"storyboard-3-cierre.mp4",type:"video",
+      prompt:`Video vertical 9:16, 8 segundos.
+Continúa del clip anterior. Tilt down hacia el escritorio donde aparece el logo del programa impreso sobre una libreta.
+Lente 85 mm, profundidad de campo reducida, luz cálida lateral.
+Audio: cuerdas cinematográficas graves elevándose suavemente. Sin diálogo.
+Estilo editorial documental.`,
+      negative:""},
+    {title:"Image-to-video — convertir una portada en teaser",tool:"Veo 3.1 · App Gemini",kind:"Image-to-video",ratio:"16:9 · 8s",asset:"image-to-video-teaser.mp4",type:"video",
+      prompt:`Utilizar la imagen cargada como primer frame.
+Animarla como video horizontal 16:9, 8 segundos.
+Push-in lento de cámara de plano medio a cerrado, ligero parallax en las capas del fondo.
+Conservar paleta y composición originales.
+Audio ambiente: drone grave, ciudad distante. Sin diálogo, sin música.
+Estilo cinematográfico editorial.`,
+      negative:""},
+  ],
+  audio: [
+    {title:"Pista musical — tensión lenta para investigación",tool:"Lyria 3 · App Gemini",kind:"Música",ratio:"30s",asset:"pista-tension.mp3",type:"audio",
+      prompt:`Pieza cinematográfica ambient de tempo lento para la cabecera de un pódcast de investigación.
+Notas graves de piano, cuerdas esporádicas, percusión distante con cadencia de latido.
+Mood tenso y reflexivo. Textura mínima, paleta sonora oscura y cálida.
+30 segundos.`,
+      negative:""},
+    {title:"Pista musical — esperanza editorial",tool:"Lyria 3 · App Gemini",kind:"Música",ratio:"30s",asset:"pista-esperanza.mp3",type:"audio",
+      prompt:`Pieza ambient de tempo medio con mood esperanzador para una sección de noticias positivas.
+Piano cálido, cuerdas suaves, marimba delicada, percusión ligera.
+Textura pulida. 30 segundos.`,
+      negative:""},
+    {title:"Pista musical — energía documental urbano",tool:"Lyria 3 · App Gemini",kind:"Música",ratio:"30s",asset:"pista-urbana.mp3",type:"audio",
+      prompt:`Instrumental lo-fi hip hop de tempo alto para la cabecera de un documental sobre juventud urbana.
+Batería sincopada, bajo cálido, piano polvoriento, crepitar de vinilo.
+Mood seguro y confiado. 30 segundos, en loop.`,
+      negative:""},
+    {title:"Sintonía vocal — apertura de programa editorial",tool:"Lyria 3 · App Gemini",kind:"Música con voz",ratio:"30s",asset:"sintonia-vocal.mp3",type:"audio",
+      prompt:`Sintonía corta editorial con voz cantada para apertura de programa de actualidad.
+Voz femenina, registro alto, cualidades cálidas y claras, en español.
+Acompañamiento: piano editorial y cuerdas suaves, tempo medio.
+Mood profesional y confiado.
+Letra: "Datos de la semana, todo lo que necesitas saber". 30 segundos.`,
+      negative:""},
+    {title:"Sting cinematográfico de 8 segundos",tool:"Lyria 3 · App Gemini",kind:"Sting",ratio:"8s",asset:"sting-podcast.mp3",type:"audio",
+      prompt:`Sting corto cinematográfico para introducción de pódcast de noticias.
+Ocho segundos. Construcción desde una nota suave de piano hasta un golpe final de metales.
+Textura pulida, mood editorial moderno, dramático pero contenido.
+Cierre limpio sobre los metales.`,
+      negative:""},
+  ],
+  workflow: [
+    {title:"Gemini: generar cinco prompts para Imagen 4 a partir de un brief",tool:"Gemini · App / AI Studio",kind:"Copiloto",ratio:"texto",type:"text",
+      prompt:`Eres mi redactor de prompts para Imagen 4.
+A partir del siguiente brief editorial, genera cinco prompts distintos.
+Cada prompt debe seguir las seis capas: NÚCLEO + CONTEXTO + COMPOSICIÓN + TRATAMIENTO + TÉCNICOS + EXCLUSIONES.
+Para cada uno, indica además:
+- relación de aspecto (únicamente entre 1:1, 3:4, 4:3, 9:16, 16:9)
+- negative prompt sugerido
+- estilo artístico distinto entre los cinco
+
+Brief: [INSERTAR BRIEF AQUÍ]`,
+      negative:""},
+    {title:"Gemini: convertir una imagen de referencia en prompt para Imagen 4",tool:"Gemini · App",kind:"Image-to-prompt",ratio:"multimodal",type:"text",
+      prompt:`Analiza esta imagen y descríbela como un prompt para Imagen 4.
+Incluye explícitamente las seis capas: núcleo, contexto, composición, tratamiento (estilo, paleta, iluminación, mood), técnicos (lente, ratio) y exclusiones sugeridas.
+Devuelve el prompt listo para utilizar en la aplicación Gemini.
+Si detectas texto en la imagen, asume que debe ir como marcador provisional.`,
+      negative:""},
+    {title:"Gemini: convertir una referencia de video en prompt para Veo 3.1",tool:"Gemini · App",kind:"Video-to-prompt",ratio:"multimodal",type:"text",
+      prompt:`Analiza este video de referencia y descríbelo como prompt para Veo 3.1.
+Estructura por orden temporal: estado inicial, transición, estado final.
+Incluye: sujeto, movimiento de cámara, encuadre, iluminación, paleta, mood,
+diálogo si lo hay (entre comillas con voz especificada: género, edad, acento, tono),
+audio ambiente, música.
+Limita la descripción a un clip de 8 segundos.`,
+      negative:""},
+    {title:"Gema reutilizable: redactor de prompts Imagen",tool:"Gemini · Gemas",kind:"Gema",ratio:"system",type:"text",
+      prompt:`Instrucciones para la Gema:
+Eres un redactor de prompts editoriales para Imagen 4.
+Cada respuesta sigue las seis capas: NÚCLEO, CONTEXTO, COMPOSICIÓN, TRATAMIENTO, TÉCNICOS, EXCLUSIONES.
+Restricciones:
+- relación de aspecto únicamente entre {1:1, 3:4, 4:3, 9:16, 16:9}
+- no representar personas reales identificables
+- siempre incluir negative prompt
+- ofrecer al menos una variación de estilo artístico`,
+      negative:""},
+    {title:"Gema reutilizable: storyboarder Veo",tool:"Gemini · Gemas",kind:"Gema",ratio:"system",type:"text",
+      prompt:`Instrucciones para la Gema:
+Eres un storyboarder editorial. Recibirás una idea narrativa breve.
+Devuelves un storyboard de N clips de 8 segundos, listo para Veo 3.1.
+Para cada clip incluye: número, encuadre, movimiento de cámara, diálogo entre comillas con voz especificada (género, edad, acento, tono), ambiente declarado por separado, música si la hay, estilo.
+Restricciones:
+- relación de aspecto 9:16 o 16:9 según el destino
+- nunca 1:1 (no soportado)
+- máximo 8 segundos por clip, máximo 6 clips por sesión
+- el sujeto debe ser conceptual, no una persona identificable real`,
+      negative:""},
+  ]
+};
+
+function makeChip(term, desc){
+  const el = document.createElement('div');
+  el.className = 'chip';
+  el.innerHTML = `<div class="term">${term}</div><div class="desc">${desc}</div>`;
+  el.addEventListener('click', () => copyText(term));
+  return el;
+}
+function fillVocab(){
+  const map = {'vocab-shots':VOCAB.shots,'vocab-lens':VOCAB.lens,'vocab-light':VOCAB.light,'vocab-mood':VOCAB.mood,'vocab-styles':VOCAB.styles,'vocab-camera':VOCAB.camera,'vocab-audio':VOCAB.audio};
+  for (const [id, list] of Object.entries(map)){
+    const c = document.getElementById(id);
+    if (c) list.forEach(([t,d]) => c.appendChild(makeChip(t,d)));
+  }
+}
+function fillLayers(){
+  const c = document.getElementById('layers');
+  c.innerHTML = LAYERS.map(([n,t,d,ex]) => `<div class="layer"><div class="ln">${n}</div><div class="ltitle">${t}</div><div><div class="ldesc">${d}</div><div class="lex">"${ex}"</div></div></div>`).join('');
+}
+function fillTech(){
+  const c = document.getElementById('techniques');
+  c.innerHTML = TECHNIQUES.map(([n,t,d]) => `<div class="tech"><div class="n">${n}</div><div class="t">${t}</div><div class="d">${d}</div></div>`).join('');
+}
+function fillNotebookCaps(){
+  const c = document.getElementById('notebook-caps');
+  if (!c) return;
+  c.innerHTML = NB_CAPS.map(([n,t,d]) => `<div class="tech"><div class="n">${n}</div><div class="t">${t}</div><div class="d">${d}</div></div>`).join('');
+}
+function escapeHtml(s){return s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);}
+function renderPromptCard(p, idx){
+  const id = `p-${idx}`;
+  const negBlock = p.negative ? `<div class="negative"><b>Negative</b>${escapeHtml(p.negative)}</div>` : '';
+  return `<div class="prompt-card"><header><div class="ptitle">${escapeHtml(p.title)}</div><div class="ptags"><span class="ptag tool">${escapeHtml(p.tool)}</span><span class="ptag kind">${escapeHtml(p.kind)}</span>${p.ratio ? `<span class="ptag ratio">${escapeHtml(p.ratio)}</span>` : ''}</div></header><div class="prompt-body" id="${id}">${escapeHtml(p.prompt)}</div>${negBlock}<div class="prompt-actions"><button class="btn copy" data-copy-target="${id}">Copiar prompt</button>${p.negative ? `<button class="btn ghost copy" data-copy-text="${escapeHtml(p.negative)}">Copiar negative</button>` : ''}</div></div>`;
+}
+function fillPrompts(){
+  const groups = {'image-prompts':PROMPTS.image,'video-prompts':PROMPTS.video,'audio-prompts':PROMPTS.audio,'workflow-prompts':PROMPTS.workflow};
+  for (const [id, list] of Object.entries(groups)){
+    const c = document.getElementById(id);
+    if (c) c.innerHTML = list.map((p,i) => renderPromptCard(p, `${id}-${i}`)).join('\n');
+  }
+}
+function showToast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(showToast._t);
+  showToast._t = setTimeout(() => t.classList.remove('show'), 1400);
+}
+function copyText(text){
+  navigator.clipboard.writeText(text).then(() => showToast('Copiado')).catch(() => {
+    const ta = document.createElement('textarea');
+    ta.value = text; document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); showToast('Copiado'); } catch(e) { showToast('No se pudo copiar'); }
+    document.body.removeChild(ta);
+  });
+}
+document.addEventListener('click', e => {
+  const btn = e.target.closest('.copy');
+  if (!btn) return;
+  if (btn.dataset.copyText) { copyText(btn.dataset.copyText); return; }
+  const id = btn.dataset.copyTarget;
+  if (!id) return;
+  const el = document.getElementById(id);
+  if (!el) return;
+  copyText(el.value !== undefined ? el.value : el.textContent);
+});
+function setView(name){
+  document.querySelectorAll('nav.tabs button').forEach(b => b.classList.toggle('active', b.dataset.view===name));
+  document.querySelectorAll('.view').forEach(v => v.classList.toggle('active', v.dataset.view===name));
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+document.getElementById('tabs').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  setView(b.dataset.view);
+});
+fillVocab(); fillLayers(); fillTech(); fillNotebookCaps(); fillPrompts();
+</script>
+</body>
+</html>
